@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive // Your Name</title>
+
+<style>
+:root {
+    --bg: #0e0e10;
+    --text: #eaeaea;
+    --accent: #7a5c2e;
+    --muted: #8a8a8a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Georgia", serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+h1, h2 {
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+p {
+    font-family: "Helvetica Neue", sans-serif;
+    color: var(--muted);
+    max-width: 600px;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 10%;
+    background: rgba(14,14,16,0.9);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 30px;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+    margin: 30px 0;
+}
+
+.project {
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.project.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div>ARCHIVE_01</div>
+    <div>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#method">Method</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>ARCHIVE OF YOUR NAME</h1>
+    <div class="divider"></div>
+    <div class="subtitle">
+        Strategic Visual Systems<br>
+        2023 — Present
+    </div>
+</section>
+
+<section id="portfolio">
+    <h2>Selected Operations</h2>
+    <div class="divider"></div>
+
+    <div class="project">
+        <div class="project-title">Project_01 — Visual Identity</div>
+        <p>
+            Objective: Develop a structured identity system exploring contrast between order and fragmentation.
+        </p>
+    </div>
+
+    <div class="project">
+        <div class="project-title">Project_02 — Poster Series</div>
+        <p>
+            Objective: Experimental typography study focusing on spatial disruption and controlled hierarchy.
+        </p>
+    </div>
+
+    <div class="project">
+        <div class="project-title">Project_03 — Digital Illustration</div>
+        <p>
+            Objective: Narrative-based visual composition exploring tone and minimal color restraint.
+        </p>
+    </div>
+
+</section>
+
+<section id="method">
+    <h2>Philosophy</h2>
+    <div class="divider"></div>
+    <p>
+        This archive documents the evolution of a developing design language.
+        My practice focuses on systems, restraint, and calculated visual tension.
+    </p>
+</section>
+
+<section id="contact">
+    <h2>Correspondence</h2>
+    <div class="divider"></div>
+    <p>
+        Email: your@email.com<br>
+        Instagram: @yourhandle
+    </p>
+</section>
+
+<footer>
+    Confidential Portfolio — Your Name © 2026
+</footer>
+
+<script>
+const projects = document.querySelectorAll('.project');
+
+window.addEventListener('scroll', () => {
+    projects.forEach(project => {
+        const rect = project.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) {
+            project.classList.add('visible');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
